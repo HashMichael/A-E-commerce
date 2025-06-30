@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - E-commerce</title>
+  <script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../styles/styles.checkOut.css">
+  <link rel="stylesheet" href="../styles/style-global.css">
+  <link rel="stylesheet" href="../styles/style-media-query.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+  <section id="header">
+    <a href="../index.html"><img src="../img/Preview__1_-removebg-preview.png" alt="logo do site" class="logo" width="100px"></a>
+    <nav>
+      <ul id="navbar">
+        <li><a href="../index.html">Home</a></li>
+        <li><a class="active" href="./shop.html">Shop</a></li>
+        <li><a href="./blog.html">Blog</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li id="lg-bg"><a href="./cart.html"><i class="fa fa-bag-shopping"></i><span id="cart-count">0</span></a></li>
+        <a href="#" id="close"><i class="fa fa-times"></i></a>
+      </ul>
+    </nav>
+    <nav id="mobile">
+      <a href="./cart.html"><i class="fa fa-bag-shopping"></i><span id="cart-count-mobile">0</span></a>
+      <i id="bar" class="fas fa-outdent"></i>
+    </nav>
+  </section>
+
+  <section id="checkout" class="section-p1">
+    <h2>Checkout</h2>
+    <div class="checkout-container">
+      <!-- Customer Information Form -->
+      <div id="customer-info">
+        <h3>Billing Details</h3>
+        <form id="checkout-form" action="/">
+          <label for="email">Email <span>*</span></label>
+          <input type="email" id="email" required placeholder="Enter your email">
+          <label for="first-name">First Name <span>*</span></label>
+          <input type="text" id="first-name" required placeholder="Enter your first name">
+          <label for="last-name">Last Name <span>*</span></label>
+          <input type="text" id="last-name" required placeholder="Enter your last name">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number">
+          <label for="address">Address</label>
+          <input type="text" id="address" placeholder="Enter your address">
+        </form>
+      </div>
+
+      <!-- Order Summary -->
+      <div id="order-summary">
+        <h3>Order Summary</h3>
+        <table width="100%">
+          <thead>
+            <tr>
+              <td>PRODUCT</td>
+              <td>QUANTITY</td>
+              <td>SUBTOTAL</td>
+            </tr>
+          </thead>
+          <tbody id="checkout-items">
+            <!-- Populated dynamically via JavaScript -->
+          </tbody>
+        </table>
+        <div id="summary-totals">
+          <table>
+            <tr>
+              <td>Cart Subtotal</td>
+              <td id="checkout-subtotal">#0.00</td>
+            </tr>
+            <tr>
+              <td>Discount</td>
+              <td id="checkout-discount">#0.00</td>
+            </tr>
+            <tr>
+              <td>Shipping</td>
+              <td>Free</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td id="checkout-total"><strong>#0.00</strong></td>
+            </tr>
+          </table>
+          <button id="pay-with-paystack" class="normal" data-aos="fade-up" data-aos-delay="300"><a href="./PayStack.html">Pay with Paystack</a></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="section-p1">
+    <div class="col">
+      <img class="logo" src="../img/Preview__1_-removebg-preview.png" alt="logo do site" width="100px">
+      <h4>Contact</h4>
+      <p><strong>Address:</strong> 11 Joel Ogunnaike St, 100281, Ikeja, Lagos Nigeria</p>
+      <p><strong>Phone:</strong> +234 9124679801</p>
+      <p><strong>Hours:</strong> 08:00am - 20:00pm, Mon - Sat</p>
+      <div class="follow">
+        <h4>Follow Us</h4>
+        <div class="icon">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-twitter"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-pinterest-p"></i>
+          <i class="fa-brands fa-youtube"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <h4>About</h4>
+      <a href="#">About us</a>
+      <a href="#">Delivery information</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="col">
+      <h4>My Account</h4>
+      <a href="#">Sign In</a>
+      <a href="#">View Cart</a>
+      <a href="#">My Wishlist</a>
+      <a href="#">Track My Order</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="col install">
+      <h4>Install App</h4>
+      <p>From App Store or Google Play</p>
+      <div class="row">
+        <img src="../img/pay/app.jpg" alt="App Store">
+        <img src="../img/pay/play.jpg" alt="Google Play">
+      </div>
+      <p>Secured Payment Gateways</p>
+      <img src="../img/pay/pay.png" alt="Payment Gateways">
+    </div>
+    <div class="copyright">
+      <p>© 2024, Design by Babatunde Michael.</p>
+    </div>
+  </footer>
+  <script src="../javascript/product.js"></script>
+  <script src="../javascript/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({
+        duration: 800,
+        offset: 100,
+        easing: 'ease-in-out',
+        once: true,
+        delay: 100,
+      });
+
+      /*
+      const EMAIL = document.getElementById("email")
+        const FIRST_NAME = document.getElementById("first-name")
+        const LAST_NAME = document.getElementById("last-name")
+        const PHONE_NUMBER = document.getElementById("phone")
+        const ADDRESS = document.getElementById("address")
+        const FORM = document.getElementById("checkout-form")
+        const ERROR = document.getElementById("customer-info")
+
+        FORM.addEventListener("submit", function(e){
+          let message = []
+          if (EMAIL.value === '' || EMAIL.value == null ) {
+            message.push("Email is Required")
+          }
+
+          if (message.length > 0) {
+            e.preventDefault()
+            ERROR.innerText = message.join(', ')
+          }
+        });
+        */
+
+      // Populate order summary
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const checkoutItems = document.getElementById('checkout-items');
+      const checkoutSubtotal = document.getElementById('checkout-subtotal');
+      const checkoutTotal = document.getElementById('checkout-total');
+
+      let subtotal = 0;
+      checkoutItems.innerHTML = '';
+      cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.quantity}</td>
+          <td>$${ (item.price * item.quantity).toLocaleString() }</td>
+        `;
+        checkoutItems.appendChild(row);
+      });
+
+      checkoutSubtotal.textContent = `$${subtotal.toLocaleString()}`;
+      checkoutTotal.textContent = `$${subtotal.toLocaleString()}`;
+      localStorage.setItem('cartTotal', subtotal); // Store for PayStack
+
+      // Save form data to localStorage on input
+      const form = document.getElementById('checkout-form');
+      form.addEventListener('input', () => {
+        const formData = {
+          email: document.getElementById('email').value,
+          firstName: document.getElementById('first-name').value,
+          lastName: document.getElementById('last-name').value,
+          phone: document.getElementById('phone').value,
+          address: document.getElementById('address').value,
+        };
+        localStorage.setItem('checkoutForm', JSON.stringify(formData));
+      });
+    });
+  </script>
+</body>
+</html>

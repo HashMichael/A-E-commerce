@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PayStack</title>
+  <link rel="stylesheet" href="../styles/style-global.css" />
+  <link rel="stylesheet" href="../styles/style-home.css" />
+  <link rel="stylesheet" href="../styles/style-media-query.css" />
+  <link rel="stylesheet" href="../styles/styles-paystack.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+    <section id="header">
+    <a href="./index.html"><img src="../img/Preview__1_-removebg-preview.png" alt="logo do site" class="logo" width="100px"></a>
+    <nav>
+      <ul id="navbar">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="./shop.html">Shop</a></li>
+        <li><a href="./blog.html">Blog</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a class="active" href="./contact.html">Contact</a></li>
+        <li id="lg-bg"><a href="cart.html"><i class="fa fa-bag-shopping"></i></a></li>
+        <a href="#" id="close"><i class="fa fa-times"></i></a>
+      </ul>
+    </nav>
+    <nav id="mobile">
+      <a href="cart.html"><i class="fa fa-bag-shopping"></i></a>
+      <i id="bar" class="fas fa-outdent"></i>
+    </nav>
+  </section>
+
+  <div class="cover">
+  <div class="payment-container">
+    <input type="email" id="email" placeholder="Enter your email" class="input-field">
+    <input type="number" id="amount" placeholder="Amount in Naira" class="input-field">
+    <div id="displayAmount" class="amount-display"></div>
+    <button id="payBtn" class="pay-button">Pay Now</button>
+  </div>
+  </div>
+
+  <footer class="section-p1">
+    <div class="col">
+      <img class="logo" src="../img/Preview__1_-removebg-preview.png" alt="logo do site" width="100px">
+      <h4>Contact</h4>
+      <p><strong>Address:</strong> 11 Joel Ogunnaike St, 100281, Ikeja, Lagos Nigeria</p>
+      <p><strong>Phone:</strong> +234 9124679801</p>
+      <p><strong>Hours:</strong> 08:00am - 20:00pm, Mon - Sat</p>
+      <div class="follow">
+        <h4>Follow Us</h4>
+        <div class="icon">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-twitter"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-pinterest-p"></i>
+          <i class="fa-brands fa-youtube"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <h4>About</h4>
+      <a href="#">About us</a>
+      <a href="#">Delivery information</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="col">
+      <h4>My Account</h4>
+      <a href="#">Sign In</a>
+      <a href="#">View Cart</a>
+      <a href="#">My Wishlist</a>
+      <a href="#">Track My Order</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="col install">
+      <h4>Install App</h4>
+      <p>From App Store or Google Play</p>
+      <div class="row">
+        <img src="../img/pay/app.jpg" alt="App Store">
+        <img src="../img/pay/play.jpg" alt="Google Play">
+      </div>
+      <p>Secured Payment Gateways</p>
+      <img src="../img/pay/pay.png" alt="Payment Gateways">
+    </div>
+    <div class="copyright">
+      <p>&copy; 2024, Design by Babatunde Michael.</p>
+    </div>
+  </footer>
+</body>
+<script>
+   document.addEventListener("DOMContentLoaded", () => {
+      AOS.init({
+        duration: 800,
+        offset: 100,
+        easing: 'ease-in-out',
+        once: true,
+        delay: 100,
+      });
+
+      // Prefill email and amount from localStorage
+      const checkoutForm = JSON.parse(localStorage.getItem('checkoutForm')) || {};
+      const cartTotal = localStorage.getItem('cartTotal') || 0;
+      const emailInput = document.getElementById('email');
+      const amountInput = document.getElementById('amount');
+
+      if (checkoutForm.email) emailInput.value = checkoutForm.email;
+      if (cartTotal) {
+        amountInput.value = cartTotal;
+        updateDisplayAmount();
+      }
+
+      const amountInputField = document.getElementById("amount");
+      const payButton = document.getElementById("payBtn");
+
+      amountInputField.addEventListener("input", updateDisplayAmount);
+      payButton.addEventListener("click", payWithPayStack);
+    });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const amountInput = document.getElementById("amount");
+    const payButton = document.getElementById("payBtn");
+
+    amountInput.addEventListener("input", updateDisplayAmount);
+    payButton.addEventListener("click", payWithPayStack);
+  });
+
+  function updateDisplayAmount() {
+    const amount = document.getElementById("amount").value;
+    const display = document.getElementById("displayAmount");
+
+    if (amount && amount > 0) {
+      display.textContent = `Amount to Pay: ₦${Number(amount).toLocaleString()}`;
+    } else {
+      display.textContent = "";
+    }
+  }
+
+  function payWithPayStack() {
+    const emailInput = document.getElementById("email");
+    const amountInput = document.getElementById("amount");
+    const display = document.getElementById("displayAmount");
+
+    const email = emailInput.value;
+    const amount = amountInput.value;
+
+    if (!email || !amount || amount <= 0) {
+      alert("Please enter a valid email and amount.");
+      return;
+    }
+
+    PaystackPop.setup({
+  key: "pk_test_019cfe0e3f56f81ce1dfea2c1833d7a7d71fd71f",
+  email,
+  amount: amount * 100,
+  callback: function(response) {
+    console.log("Success:", response);
+    alert("Payment Successful! Ref: " + response.reference);
+    emailInput.value = "";
+    amountInput.value = "";
+    display.textContent = "";
+  },
+  onClose: function() {
+    console.log("Transaction cancelled");
+  }
+}).openIframe();
+
+  }
+</script>
+</html>

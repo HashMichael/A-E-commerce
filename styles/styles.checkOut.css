@@ -1,0 +1,133 @@
+/* styles/styles.checkOut.css */
+.section-p1 {
+  padding: 40px 80px;
+}
+
+#checkout h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.checkout-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+#customer-info, #order-summary {
+  flex: 1;
+  min-width: 300px;
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#customer-info h3, #order-summary h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+#checkout-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+#checkout-form label span {
+  color: red;
+}
+
+#checkout-form input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+#checkout-form input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+#order-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+#order-summary table thead {
+  background: #007bff;
+  color: white;
+}
+
+#order-summary table thead td {
+  padding: 0.75rem;
+  font-weight: bold;
+}
+
+#order-summary table tbody td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #ddd;
+}
+
+#summary-totals table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#summary-totals table td {
+  padding: 0.5rem;
+}
+
+#summary-totals table tr:last-child td {
+  font-weight: bold;
+}
+
+#pay-with-paystack {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+#pay-with-paystack a {
+  color: white;
+  text-decoration: none;
+}
+
+#pay-with-paystack:hover {
+  background: #0056b3;
+}
+
+/* AOS compatibility */
+[data-aos] {
+  pointer-events: none;
+}
+[data-aos].aos-animate {
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .section-p1 {
+    padding: 20px;
+  }
+
+  .checkout-container {
+    flex-direction: column;
+  }
+}

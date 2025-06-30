@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../styles/style-global.css" />
+  <link rel="stylesheet" href="../styles/style-sproduct.css" />
+  <link rel="stylesheet" href="../styles/style-media-query.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+  <title>Product - E-commerce</title>
+</head>
+<body>
+  <section id="header">
+    <a href="./index.html"><img src="../img/Preview__1_-removebg-preview.png" alt="logo do site" class="logo" width="100px"></a>
+    <nav>
+      <ul id="navbar">
+        <li><a href="../index.html">Home</a></li>
+        <li><a class="active" href="./shop.html">Shop</a></li>
+        <li><a href="./blog.html">Blog</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li id="lg-bg"><a href="./cart.html"><i class="fa fa-bag-shopping"></i><span id="cart-count">0</span></a></li>
+        <a href="#" id="close"><i class="fa fa-times"></i></a>
+      </ul>
+    </nav>
+    <nav id="mobile">
+      <a href="./cart.html"><i class="fa fa-bag-shopping"></i><span id="cart-count-mobile">0</span></a>
+      <i id="bar" class="fas fa-outdent"></i>
+    </nav>
+  </section>
+
+  <section id="prodetails" class="section-p1" data-id="p1">
+    <div class="single-pro-image">
+      <img src="../img/products/f1.jpg" id="MainImg" width="100%" alt="Product Image">
+      <div class="small-img-group">
+        <div class="small-img-col">
+          <img src="../img/products/f1.jpg" width="100%" class="small-img" alt="Product Thumbnail 1">
+        </div>
+        <div class="small-img-col">
+          <img src="../img/products/f2.jpg" width="100%" class="small-img" alt="Product Thumbnail 2">
+        </div>
+        <div class="small-img-col">
+          <img src="../img/products/f3.jpg" width="100%" class="small-img" alt="Product Thumbnail 3">
+        </div>
+        <div class="small-img-col">
+          <img src="../img/products/f4.jpg" width="100%" class="small-img" alt="Product Thumbnail 4">
+        </div>
+      </div>
+    </div>
+
+    <div class="single-pro-details">
+      <h6>Home / T-Shirt</h6>
+      <h4 id="product-name">Men's Fashion T-Shirt</h4>
+      <h2 id="prece">#50,000</h2>
+      <select id="size">
+        <option value="">Select Size</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+        <option value="Small">Small</option>
+        <option value="Large">Large</option>
+      </select>
+      <input type="number" id="quantity" value="1" min="1">
+      <button class="normal add-to-cart">Add To Cart</button>
+      <h4>Product Details</h4>
+      <span id="product-description">The Gildan Ultra Cotton T-Shirt is made from a substantial 6.0 oz.
+        per sq. yd. fabric constructed from 100% cotton, this classic fit preshrunk
+        jersey knit provides unmatched comfort with each wear. Featuring a taped neck
+        and shoulder, and a seamless double-needle collar, and available in a range of
+        colors, it offers it all in the ultimate head-turning package.</span>
+    </div>
+  </section>
+
+  <section id="product1" class="section-p1">
+    <h2>Featured Products</h2>
+    <p>Summer Collection New Modern Design</p>
+    <div class="pro-container">
+      <div class="pro" data-id="n1">
+        <img src="../img/products/n1.jpg" alt="Cartoon Astronaut T-Shirt">
+        <div class="des">
+          <span>adidas</span>
+          <h5>Style & Co Ladies T-Shirt, fadedBlue</h5>
+          <div class="star">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <h4>$99</h4>
+        </div>
+        <a href="#" class="add-to-cart"><i class="fa fa-shopping-cart cart"></i></a>
+      </div>
+      <div class="pro" data-id="n2">
+        <img src="../img/products/n2.jpg" alt="Cartoon Astronaut T-Shirt">
+        <div class="des">
+          <span>adidas</span>
+          <h5>Style & Co Ladies T-Shirt, Lightgrey</h5>
+          <div class="star">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <h4>#47,000</h4>
+        </div>
+        <a href="#" class="add-to-cart"><i class="fa fa-shopping-cart cart"></i></a>
+      </div>
+      <div class="pro" data-id="n3">
+        <img src="../img/products/n3.jpg" alt="Cartoon Astronaut T-Shirt">
+        <div class="des">
+          <span>adidas</span>
+          <h5>Style & Co Ladies T-Shirt, white</h5>
+          <div class="star">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <h4>#68,000</h4>
+        </div>
+        <a href="#" class="add-to-cart"><i class="fa fa-shopping-cart cart"></i></a>
+      </div>
+      <div class="pro" data-id="n4">
+        <img src="../img/products/n4.jpg" alt="Cartoon Astronaut T-Shirt">
+        <div class="des">
+          <span>adidas</span>
+          <h5>Brooks Brothers Shirt</h5>
+          <div class="star">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <h4>#50,000</h4>
+        </div>
+        <a href="#" class="add-to-cart"><i class="fa fa-shopping-cart cart"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" class="section-p1 section-m1">
+    <div class="newstext">
+      <h4>Sign Up For Newsletters</h4>
+      <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+    </div>
+    <div class="form">
+      <input type="email" placeholder="Your email address">
+      <button class="normal">Sign Up</button>
+    </div>
+  </section>
+<footer class="section-p1">
+    <div class="col">
+      <img class="logo" src="../img/Preview__1_-removebg-preview.png" alt="logo do site" width="100px">
+      <h4>Contact</h4>
+      <p><strong>Address:</strong> 11 Joel Ogunnaike St, 100281, Ikeja, Lagos Nigeria</p>
+      <p><strong>Phone:</strong> +234 9124679801</p>
+      <p><strong>Hours:</strong> 08:00am - 20:00pm, Mon - Sat</p>
+      <div class="follow">
+        <h4>Follow Us</h4>
+        <div class="icon">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-twitter"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-pinterest-p"></i>
+          <i class="fa-brands fa-youtube"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <h4>About</h4>
+      <a href="#">About us</a>
+      <a href="#">Delivery information</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="col">
+      <h4>My Account</h4>
+      <a href="#">Sign In</a>
+      <a href="#">View Cart</a>
+      <a href="#">My Wishlist</a>
+      <a href="#">Track My Order</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="col install">
+      <h4>Install App</h4>
+      <p>From App Store or Google Play</p>
+      <div class="row">
+        <img src="../img/pay/app.jpg" alt="App Store">
+        <img src="../img/pay/play.jpg" alt="Google Play">
+      </div>
+      <p>Secured Payment Gateways</p>
+      <img src="../img/pay/pay.png" alt="Payment Gateways">
+    </div>
+    <div class="copyright">
+      <p>&copy; 2024, Design by Babatunde Michael.</p>
+    </div>
+  </footer>
+
+  <script src="../javascript/product.js"></script>
+</body>
+</html>
