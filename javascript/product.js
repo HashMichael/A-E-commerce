@@ -116,7 +116,7 @@ function loadProductDetails() {
     const product = products[productId];
     prodetails.setAttribute('data-id', productId);
     document.getElementById('product-name').textContent = product.name;
-    document.getElementById('prece').textContent = `$${product.price.toFixed(2)}`;
+    document.getElementById('prece').textContent = `₦${product.price.toFixed(2)}`;
     document.getElementById('MainImg').src = product.image;
     document.getElementById('MainImg').alt = product.name;
     document.getElementById('product-description').textContent = product.description;
